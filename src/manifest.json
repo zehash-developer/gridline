@@ -3,7 +3,7 @@
   "name": "Gridline — Layout Grid Overlay",
   "short_name": "Gridline",
   "version": "1.0.2",
-  "description": "Design and overlay a pixel-accurate 12-column grid — site wrapper, content wrapper, gutters, and gaps — on any page, at every breakpoint.",
+  "description": "Design and overlay a pixel-accurate column grid — wrapper widths, gutters, and gaps — on any page, per breakpoint.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
