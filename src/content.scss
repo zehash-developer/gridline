@@ -1,0 +1,138 @@
+@use "styles/tokens";
+@use "styles/mixins" as mixins;
+@use "styles/patterns" as patterns;
+
+#gridline-overlay-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100vw;
+  pointer-events: none;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  @include mixins.mono($extended: true);
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.gridline-site {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  outline: 1.5px dashed rgba(tokens.$accent-wrapper, 0.85);
+  outline-offset: -1px;
+}
+
+.gridline-padding {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  @include patterns.diagonal-stripes(tokens.$accent-padding, 0.16, 0.28, 6px);
+  border-left: 1px solid rgba(tokens.$accent-padding, 0.55);
+  border-right: 1px solid rgba(tokens.$accent-padding, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gridline-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.gridline-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(tokens.$accent-col, 0.18);
+  border-left: 1px solid rgba(tokens.$accent-col, 0.65);
+  border-right: 1px solid rgba(tokens.$accent-col, 0.65);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gridline-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  @include patterns.diagonal-stripes(tokens.$accent-gap, 0.14, 0.26, 5px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gridline-label {
+  position: sticky;
+  top: 12px;
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: tokens.$overlay-ink;
+  white-space: nowrap;
+  opacity: 0.95;
+
+  &--col {
+    background: tokens.$accent-col-soft;
+  }
+
+  &--gap {
+    background: tokens.$accent-gap-soft;
+  }
+
+  &--padding {
+    background: tokens.$accent-padding-soft;
+  }
+}
+
+// Base selector is the class (also set on the element alongside its id) so
+// the __dot/__name/__sep children below can nest with `&` — nesting them
+// under an #id selector would concatenate into a broken id, not a
+// descendant selector.
+.gridline-hud {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483001;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(tokens.$overlay-ink, 0.92);
+  color: tokens.$text-primary;
+  border: 1px solid rgba(tokens.$white, 0.08);
+  box-shadow: 0 8px 24px rgba(tokens.$black, 0.35), 0 0 0 1px rgba(tokens.$accent-col, 0.15);
+  border-radius: 999px;
+  padding: 8px 16px;
+  @include mixins.mono($extended: true);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: tokens.$accent-col;
+    box-shadow: 0 0 8px 1px rgba(tokens.$accent-col, 0.9);
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: 700;
+    color: tokens.$white;
+  }
+
+  &__sep {
+    color: rgba(tokens.$white, 0.25);
+  }
+}

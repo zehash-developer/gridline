@@ -1,0 +1,24 @@
+// Single source of truth for every color in the extension — variables
+// only, no CSS output. @use this directly (as content.scss does) to get
+// $variables without emitting anything. For the derived `:root { --x }`
+// custom properties, @use "styles/root-vars" instead (see that file for why
+// the two are kept separate).
+$bg-void: #0b0c10;
+$bg-surface: #14161d;
+$bg-raised: #1b1e27;
+$bg-raised-2: #21252f;
+$border: #2a2f3a;
+$text-primary: #e8eaed;
+$text-secondary: #8b93a7;
+$text-tertiary: #565d6d;
+$accent-col: #6c5ce7;
+$accent-col-soft: #b7aef8;
+$accent-gap: #ff6b6b;
+$accent-gap-soft: #ffb3b3;
+$accent-padding: #ffb86c;
+$accent-padding-soft: #ffd8a8;
+$accent-wrapper: #4fd1c5;
+$overlay-ink: #0f1115; // dark text on the light label pills + HUD background
+$white: #ffffff;
+$black: #000000;
+$radius: 10px;

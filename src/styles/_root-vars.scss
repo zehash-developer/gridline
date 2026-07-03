@@ -1,0 +1,27 @@
+// Derives CSS custom properties from styles/tokens.scss for popup/options
+// (full-page extension surfaces — unlike content.scss, they have no risk of
+// colliding with a host page's own --custom-properties, so they can use
+// `var(--x)` at runtime).
+//
+// `@forward` re-exports tokens' $variables under this module too, so
+// `@use "styles/root-vars" as tokens;` gives callers both the vars and this
+// :root block in one go.
+@forward "tokens";
+@use "tokens";
+
+:root {
+  --bg-void: #{tokens.$bg-void};
+  --bg-surface: #{tokens.$bg-surface};
+  --bg-raised: #{tokens.$bg-raised};
+  --bg-raised-2: #{tokens.$bg-raised-2};
+  --border: #{tokens.$border};
+  --text-primary: #{tokens.$text-primary};
+  --text-secondary: #{tokens.$text-secondary};
+  --text-tertiary: #{tokens.$text-tertiary};
+  --accent-col: #{tokens.$accent-col};
+  --accent-col-soft: #{tokens.$accent-col-soft};
+  --accent-gap: #{tokens.$accent-gap};
+  --accent-padding: #{tokens.$accent-padding};
+  --accent-wrapper: #{tokens.$accent-wrapper};
+  --radius: #{tokens.$radius};
+}

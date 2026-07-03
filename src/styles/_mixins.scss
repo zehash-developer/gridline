@@ -1,0 +1,16 @@
+// Monospace stack used throughout for numeric/technical labels. `$extended`
+// pulls in the live-page overlay's fuller fallback chain (content.scss);
+// everything else (popup/options UI chrome) uses the shorter one.
+@mixin mono($extended: false) {
+  @if $extended {
+    font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  } @else {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

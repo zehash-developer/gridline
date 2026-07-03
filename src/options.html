@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gridline — Grid system</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#0F1115" />
+            <rect x="5" y="5" width="5" height="22" fill="#6C5CE7" />
+            <rect x="13.5" y="5" width="5" height="22" fill="#9D8FF0" />
+            <rect x="22" y="5" width="5" height="22" fill="#C4BBF6" />
+            <rect x="5" y="24" width="22" height="3" fill="#FF6B6B" />
+          </svg>
+          <div class="brand__text">
+            <span class="brand__name">Gridline</span>
+            <span class="brand__tag">grid system editor</span>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <input class="system-name" id="systemName" type="text" value="Untitled system" spellcheck="false" />
+          <span class="save-indicator" id="saveIndicator">saved</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <div class="sidebar__head">
+            <span>Breakpoints</span>
+            <button class="btn-icon" id="addBreakpoint" title="Add breakpoint" aria-label="Add breakpoint">+</button>
+          </div>
+          <ul class="bp-list" id="bpList"></ul>
+          <p class="sidebar__hint">Ordered automatically by min width. The overlay uses the widest breakpoint that fits the viewport.</p>
+        </aside>
+
+        <section class="main">
+          <div class="preview-panel">
+            <div class="preview-panel__head">
+              <div class="preview-panel__tabs" id="viewportTabs">
+                <button class="viewport-tab is-active" data-w="1440">1440</button>
+                <button class="viewport-tab" data-w="1024">1024</button>
+                <button class="viewport-tab" data-w="768">768</button>
+                <button class="viewport-tab" data-w="390">390</button>
+              </div>
+              <span class="preview-panel__label" id="activeBpLabel">—</span>
+            </div>
+            <div class="preview-canvas" id="previewCanvas">
+              <div class="preview-canvas__site" id="canvasSite">
+                <div class="preview-canvas__content" id="canvasContent"></div>
+              </div>
+            </div>
+            <div class="preview-panel__legend">
+              <span class="legend-item"><i class="legend-swatch legend-swatch--wrapper"></i>site-wrapper</span>
+              <span class="legend-item"><i class="legend-swatch legend-swatch--padding"></i>padding</span>
+              <span class="legend-item"><i class="legend-swatch legend-swatch--col"></i>column</span>
+              <span class="legend-item"><i class="legend-swatch legend-swatch--gap"></i>gap</span>
+            </div>
+          </div>
+
+          <form class="field-panel" id="fieldPanel" autocomplete="off">
+            <div class="field-panel__head">
+              <input class="bp-name-input" id="bpName" type="text" spellcheck="false" />
+              <button type="button" class="btn-danger" id="deleteBp">Delete breakpoint</button>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span class="field__label">Min width <em>viewport ≥</em></span>
+                <div class="field__input">
+                  <input type="number" id="f-minWidth" min="0" step="1" />
+                  <span class="field__unit">px</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Site-wrapper <em>max site width</em></span>
+                <div class="field__input">
+                  <input type="number" id="f-siteMaxWidth" min="0" step="1" />
+                  <span class="field__unit">px</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Content-wrapper <em>max content width</em></span>
+                <div class="field__input">
+                  <input type="number" id="f-contentMaxWidth" min="0" step="1" />
+                  <span class="field__unit">px</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Columns</span>
+                <div class="field__input">
+                  <input type="number" id="f-cols" min="1" max="24" step="1" />
+                  <span class="field__unit">col</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Column gap</span>
+                <div class="field__input">
+                  <input type="number" id="f-gap" min="0" step="1" />
+                  <span class="field__unit">px</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Edge padding <em>site → content</em></span>
+                <div class="field__input">
+                  <input type="number" id="f-padding" min="0" step="1" />
+                  <span class="field__unit">px</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="computed" id="computedRow"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="shared.js"></script>
+    <script src="grid-render.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

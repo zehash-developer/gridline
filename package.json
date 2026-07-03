@@ -1,0 +1,13 @@
+{
+  "name": "gridline",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Layout grid overlay Chrome extension",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}
