@@ -85,7 +85,15 @@
     // breakpoint, so most scheduled renders become a no-op here instead
     // of a full DOM teardown/rebuild.
     const signature = bp.id + "|" + viewportWidth + "|" + Math.round(docHeight / 4);
-    if (signature === lastSignature) return;
+    if (signature === lastSignature) {
+      // Geometry is unchanged, so skip the DOM rebuild below — but style
+      // (color/opacity) isn't part of the signature and can still have
+      // changed (e.g. a CONFIG_UPDATED with no breakpoint edits), so it
+      // still needs applying to whatever's already on screen.
+      const existing = document.getElementById(ROOT_ID);
+      if (existing) gridlineApplyStyleVars(existing, config.style);
+      return;
+    }
     lastSignature = signature;
 
     // Our own DOM writes below are themselves mutations. Disconnect the
@@ -99,6 +107,7 @@
     const root = createOverlayDiv("gridline-root");
     root.id = ROOT_ID;
     root.style.height = docHeight + "px";
+    gridlineApplyStyleVars(root, config.style);
 
     // Site wrapper boundary
     const site = createOverlayDiv("gridline-site");

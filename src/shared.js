@@ -12,9 +12,22 @@ const GRIDLINE_MSG = {
   GET_VIEWPORT: "gridline:getViewport"
 };
 
+// Defaults match the compile-time SCSS tokens, so an unstyled config
+// renders identically to before this was configurable.
+function gridlineDefaultStyle() {
+  return {
+    siteColor: "#4fd1c5",
+    colColor: "#6c5ce7",
+    gapColor: "#ff6b6b",
+    paddingColor: "#ffb86c",
+    opacity: 1
+  };
+}
+
 function gridlineDefaultConfig() {
   return {
     name: "Untitled system",
+    style: gridlineDefaultStyle(),
     breakpoints: [
       {
         id: "bp-mobile",
@@ -112,15 +125,56 @@ function gridlineUid(prefix) {
   return prefix + "-" + Math.random().toString(36).slice(2, 9);
 }
 
+const GRIDLINE_BREAKPOINT_NUMBER_FIELDS = ["minWidth", "siteMaxWidth", "contentMaxWidth", "cols", "gap", "padding"];
+
+/** Checks an uploaded JSON config has the shape gridlineComputeLayout needs.
+ * Returns an error string, or null if valid. Kept separate from
+ * gridlineNormalizeConfig() so callers can reject bad input before
+ * touching anything (no partial import). */
+function gridlineValidateConfig(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return "Not a valid JSON object.";
+  if (!Array.isArray(obj.breakpoints) || obj.breakpoints.length === 0) {
+    return 'Missing a non-empty "breakpoints" array.';
+  }
+  for (let i = 0; i < obj.breakpoints.length; i++) {
+    const bp = obj.breakpoints[i];
+    if (!bp || typeof bp !== "object") return `Breakpoint ${i + 1} is not an object.`;
+    for (const field of GRIDLINE_BREAKPOINT_NUMBER_FIELDS) {
+      if (typeof bp[field] !== "number" || Number.isNaN(bp[field])) {
+        return `Breakpoint ${i + 1}${bp.name ? ` ("${bp.name}")` : ""} is missing a numeric "${field}".`;
+      }
+    }
+  }
+  return null;
+}
+
+/** Fills in anything optional (ids, names, style) a validated config might
+ * be missing — an uploaded JSON only has to specify the breakpoint math. */
+function gridlineNormalizeConfig(obj) {
+  const defaults = gridlineDefaultStyle();
+  return {
+    name: obj.name || "Untitled system",
+    style: { ...defaults, ...(obj.style || {}) },
+    breakpoints: obj.breakpoints.map((bp) => ({
+      ...bp,
+      id: bp.id || gridlineUid("bp"),
+      name: bp.name || "Untitled"
+    }))
+  };
+}
+
 // Node/webpack-free export shim (no-op in browser <script> context, but
 // keeps this file reusable if a build step is ever introduced).
 if (typeof module !== "undefined") {
   module.exports = {
     gridlineDefaultConfig,
+    gridlineDefaultStyle,
     gridlinePickBreakpoint,
     gridlineComputeLayout,
     gridlineFormatPx,
     gridlineUid,
+    gridlineValidateConfig,
+    gridlineNormalizeConfig,
     GRIDLINE_STORAGE_KEY,
     GRIDLINE_SITES_KEY,
     GRIDLINE_MSG

@@ -23,9 +23,14 @@
         </div>
         <div class="topbar__right">
           <input class="system-name" id="systemName" type="text" value="Untitled system" spellcheck="false" />
+          <button type="button" class="btn-secondary" id="exportBtn">Export JSON</button>
+          <button type="button" class="btn-secondary" id="importBtn">Import JSON</button>
+          <input type="file" id="importFile" accept="application/json" hidden />
           <span class="save-indicator" id="saveIndicator">saved</span>
         </div>
       </header>
+
+      <p class="import-error" id="importError" hidden></p>
 
       <main class="layout">
         <aside class="sidebar">
@@ -35,6 +40,32 @@
           </div>
           <ul class="bp-list" id="bpList"></ul>
           <p class="sidebar__hint">Ordered automatically by min width. The overlay uses the widest breakpoint that fits the viewport.</p>
+
+          <div class="sidebar__head">
+            <span>Appearance</span>
+          </div>
+          <div class="appearance-grid">
+            <label class="swatch-field">
+              <input type="color" id="style-siteColor" />
+              <span>Site outline</span>
+            </label>
+            <label class="swatch-field">
+              <input type="color" id="style-colColor" />
+              <span>Column</span>
+            </label>
+            <label class="swatch-field">
+              <input type="color" id="style-gapColor" />
+              <span>Gap</span>
+            </label>
+            <label class="swatch-field">
+              <input type="color" id="style-paddingColor" />
+              <span>Padding</span>
+            </label>
+          </div>
+          <label class="opacity-field">
+            <span>Overlay opacity <em id="opacityValue">100%</em></span>
+            <input type="range" id="style-opacity" min="0" max="100" step="1" />
+          </label>
         </aside>
 
         <section class="main">

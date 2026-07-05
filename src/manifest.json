@@ -21,6 +21,12 @@
   "background": {
     "service_worker": "background.js"
   },
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+G" },
+      "description": "Toggle the Gridline overlay on the active tab"
+    }
+  },
   "permissions": ["storage", "activeTab", "tabs"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [

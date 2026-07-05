@@ -63,10 +63,35 @@ function gridlineBuildColumnsAndGaps(container, layout, opts) {
   }
 }
 
+const GRIDLINE_STYLE_VAR_NAMES = {
+  siteColor: "--gridline-site-color",
+  colColor: "--gridline-col-color",
+  gapColor: "--gridline-gap-color",
+  paddingColor: "--gridline-padding-color",
+  opacity: "--gridline-opacity"
+};
+
+/** Sets the grid's color/opacity as inline custom properties scoped to
+ * `rootEl` only — never on document.documentElement/:root — so a
+ * user-chosen palette can't leak onto (or collide with) the host page's
+ * own CSS custom properties. content.scss/options.scss read these with a
+ * `var(--x, fallback)` default, so an unset style still renders exactly as
+ * before this was configurable. Shared by content.js's live overlay and
+ * options.js's preview canvas so both stay visually in sync. */
+function gridlineApplyStyleVars(rootEl, style) {
+  if (!style) return;
+  for (const [key, cssVar] of Object.entries(GRIDLINE_STYLE_VAR_NAMES)) {
+    if (style[key] === undefined || style[key] === null) continue;
+    rootEl.style.setProperty(cssVar, key === "opacity" ? String(style.opacity) : style[key]);
+  }
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     gridlineBuildLabel,
     gridlineBuildPaddingZone,
-    gridlineBuildColumnsAndGaps
+    gridlineBuildColumnsAndGaps,
+    gridlineApplyStyleVars,
+    GRIDLINE_STYLE_VAR_NAMES
   };
 }

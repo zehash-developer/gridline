@@ -106,6 +106,32 @@ input {
   }
 }
 
+.btn-secondary {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: var(--accent-col);
+    border-color: var(--accent-col);
+  }
+}
+
+.import-error {
+  margin: 0;
+  padding: 8px 28px;
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--accent-gap);
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
 .layout {
   flex: 1;
   display: grid;
@@ -146,9 +172,60 @@ input {
     font-size: 11px;
     line-height: 1.5;
     color: var(--text-tertiary);
-    margin-top: auto;
     padding: 10px 4px 0;
     border-top: 1px solid var(--border);
+  }
+}
+
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.swatch-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-secondary);
+
+  input[type="color"] {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: none;
+    cursor: pointer;
+  }
+}
+
+.opacity-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+
+  span {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  em {
+    font-style: normal;
+    @include mixins.mono;
+    color: var(--text-primary);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-col);
   }
 }
 
@@ -305,15 +382,16 @@ input {
   display: flex;
   align-items: center;
   overflow-x: auto;
+  opacity: var(--gridline-opacity, 1);
 
   &__site {
     position: relative;
     height: 96px;
-    border: 1.5px dashed var(--accent-wrapper);
+    border: 1.5px dashed color-mix(in srgb, var(--gridline-site-color, var(--accent-wrapper)) 85%, transparent);
     border-radius: 4px;
     flex-shrink: 0;
     margin: 0 auto;
-    transition: width 0.2s ease;
+    transition: width 0.2s ease, border-color 0.2s ease;
   }
 
   &__content {
@@ -331,18 +409,18 @@ input {
     position: absolute;
     top: 0;
     bottom: 0;
-    @include patterns.diagonal-stripes(tokens.$accent-padding, 0.16, 0.28, 6px);
-    border-left: 1px solid rgba(tokens.$accent-padding, 0.55);
-    border-right: 1px solid rgba(tokens.$accent-padding, 0.55);
+    @include patterns.diagonal-stripes("--gridline-padding-color", tokens.$accent-padding, 16%, 28%, 6px);
+    border-left: 1px solid color-mix(in srgb, var(--gridline-padding-color, #{tokens.$accent-padding}) 55%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--gridline-padding-color, #{tokens.$accent-padding}) 55%, transparent);
   }
 
   .gridline-col {
     position: absolute;
     top: 0;
     bottom: 0;
-    background: rgba(tokens.$accent-col, 0.22);
-    border-left: 1px solid rgba(tokens.$accent-col, 0.7);
-    border-right: 1px solid rgba(tokens.$accent-col, 0.7);
+    background: color-mix(in srgb, var(--gridline-col-color, #{tokens.$accent-col}) 22%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--gridline-col-color, #{tokens.$accent-col}) 70%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--gridline-col-color, #{tokens.$accent-col}) 70%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -352,7 +430,7 @@ input {
     position: absolute;
     top: 0;
     bottom: 0;
-    @include patterns.diagonal-stripes(tokens.$accent-gap, 0.14, 0.26, 5px);
+    @include patterns.diagonal-stripes("--gridline-gap-color", tokens.$accent-gap, 14%, 26%, 5px);
   }
 
   .gridline-label {

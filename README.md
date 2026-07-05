@@ -55,6 +55,8 @@ instead — see [AGENTS.md](AGENTS.md) for the reasoning.
 6. On any `http(s)://` page, open the popup and flip the switch to see the
    overlay. It's scoped per hostname, so it stays on for that site as you
    navigate, and off everywhere else until you turn it on there too.
+7. Or just press **Alt+G** to toggle the overlay on the active tab without
+   opening the popup — customizable at `chrome://extensions/shortcuts`.
 
 While iterating, run `npm run watch` and hit the reload icon on the
 extension card in `chrome://extensions` after each rebuild (Chrome doesn't
@@ -87,6 +89,23 @@ The actual grid-drawing DOM (columns, gaps, padding zones, labels) is built
 by shared functions in `grid-render.js`, used by both the live-page overlay
 (`content.js`) and the options page's scaled preview canvas (`options.js`) —
 they differ only in scale factor and which labels are shown.
+
+## Appearance
+
+The options page's Appearance panel lets you recolor the site outline,
+columns, gaps, and padding independently, plus set an overall overlay
+opacity. These are stored in `config.style` alongside the breakpoints and
+apply to both the live overlay and the preview canvas.
+
+## Import / export
+
+Use **Export JSON** on the options page to download the current grid system
+(breakpoints + appearance) as a `.json` file, and **Import JSON** to load one
+— useful for sharing a spec across a team or between projects. An imported
+file only needs to specify each breakpoint's `minWidth`, `siteMaxWidth`,
+`contentMaxWidth`, `cols`, `gap`, and `padding` — names, ids, and appearance
+are filled in with defaults if missing. Malformed or incomplete JSON is
+rejected with an inline error; nothing is overwritten until it validates.
 
 ## Packaging for the Chrome Web Store
 

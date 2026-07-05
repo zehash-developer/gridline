@@ -1,13 +1,15 @@
-// Diagonal-stripe fill used for both padding and gap zones, in both the
-// live overlay and the options preview canvas. Was hand-duplicated as a
-// repeating-linear-gradient() block four times across content.css and
-// options.css before this was factored out.
-@mixin diagonal-stripes($color, $light-opacity, $strong-opacity, $band: 6px) {
+// Diagonal-stripe fill used for the padding and gap zones, in both the
+// live overlay and the options preview canvas. Reads its color from a
+// scoped CSS custom property (set at render time from the user's chosen
+// palette — see grid-render.js's gridlineApplyStyleVars), falling back to
+// the SCSS token passed in when unset.
+@mixin diagonal-stripes($css-var, $fallback, $light-pct, $strong-pct, $band: 6px) {
+  $color: var(#{$css-var}, #{$fallback});
   background: repeating-linear-gradient(
     135deg,
-    rgba($color, $light-opacity),
-    rgba($color, $light-opacity) $band,
-    rgba($color, $strong-opacity) $band,
-    rgba($color, $strong-opacity) $band * 2
+    color-mix(in srgb, $color $light-pct, transparent),
+    color-mix(in srgb, $color $light-pct, transparent) $band,
+    color-mix(in srgb, $color $strong-pct, transparent) $band,
+    color-mix(in srgb, $color $strong-pct, transparent) $band * 2
   );
 }

@@ -10,6 +10,12 @@
   const canvasContent = document.getElementById("canvasContent");
   const computedRow = document.getElementById("computedRow");
   const viewportTabs = document.getElementById("viewportTabs");
+  const previewCanvas = document.getElementById("previewCanvas");
+  const exportBtn = document.getElementById("exportBtn");
+  const importBtn = document.getElementById("importBtn");
+  const importFile = document.getElementById("importFile");
+  const importError = document.getElementById("importError");
+  const opacityValue = document.getElementById("opacityValue");
 
   const fields = {
     minWidth: document.getElementById("f-minWidth"),
@@ -18,6 +24,14 @@
     cols: document.getElementById("f-cols"),
     gap: document.getElementById("f-gap"),
     padding: document.getElementById("f-padding")
+  };
+
+  const styleFields = {
+    siteColor: document.getElementById("style-siteColor"),
+    colColor: document.getElementById("style-colColor"),
+    gapColor: document.getElementById("style-gapColor"),
+    paddingColor: document.getElementById("style-paddingColor"),
+    opacity: document.getElementById("style-opacity")
   };
 
   let config = gridlineDefaultConfig();
@@ -92,6 +106,7 @@
     const layout = gridlineComputeLayout(bp, previewViewport);
     const s = scale();
 
+    gridlineApplyStyleVars(previewCanvas, config.style);
     canvasSite.style.width = layout.siteWidth * s + "px";
     canvasContent.innerHTML = "";
     canvasContent.style.left = layout.sitePadding * s + "px";
@@ -149,6 +164,71 @@
     const n = parseFloat(v);
     if (Number.isNaN(n)) return min;
     return Math.max(min, n);
+  }
+
+  function readStyleFieldsIntoConfig() {
+    config.style = {
+      siteColor: styleFields.siteColor.value,
+      colColor: styleFields.colColor.value,
+      gapColor: styleFields.gapColor.value,
+      paddingColor: styleFields.paddingColor.value,
+      opacity: clampNumber(styleFields.opacity.value, 0) / 100
+    };
+    opacityValue.textContent = styleFields.opacity.value + "%";
+    renderPreview();
+    scheduleSave();
+  }
+
+  function applyStyleFieldsFromConfig() {
+    const style = { ...gridlineDefaultStyle(), ...(config.style || {}) };
+    styleFields.siteColor.value = style.siteColor;
+    styleFields.colColor.value = style.colColor;
+    styleFields.gapColor.value = style.gapColor;
+    styleFields.paddingColor.value = style.paddingColor;
+    styleFields.opacity.value = Math.round(style.opacity * 100);
+    opacityValue.textContent = styleFields.opacity.value + "%";
+  }
+
+  function showImportError(message) {
+    importError.textContent = message;
+    importError.hidden = !message;
+  }
+
+  function exportConfig() {
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const filename = (config.name || "gridline-system").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "gridline-system";
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename + ".json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importConfig(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(reader.result);
+      } catch {
+        showImportError("That file isn't valid JSON.");
+        return;
+      }
+      const error = gridlineValidateConfig(parsed);
+      if (error) {
+        showImportError(error);
+        return;
+      }
+      showImportError(null);
+      config = gridlineNormalizeConfig(parsed);
+      systemNameInput.value = config.name;
+      applyStyleFieldsFromConfig();
+      const sorted = sortedBreakpoints();
+      selectBreakpoint(sorted[sorted.length - 1].id);
+      scheduleSave();
+    };
+    reader.readAsText(file);
   }
 
   function scheduleSave() {
@@ -214,12 +294,25 @@
       [...viewportTabs.children].forEach((c) => c.classList.toggle("is-active", c === btn));
       renderPreview();
     });
+
+    Object.values(styleFields).forEach((input) => {
+      input.addEventListener("input", readStyleFieldsIntoConfig);
+    });
+
+    exportBtn.addEventListener("click", exportConfig);
+    importBtn.addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", () => {
+      const file = importFile.files[0];
+      importFile.value = ""; // allow re-selecting the same file next time
+      if (file) importConfig(file);
+    });
   }
 
   async function init() {
     const store = await chrome.storage.sync.get(GRIDLINE_STORAGE_KEY);
     config = store[GRIDLINE_STORAGE_KEY] || gridlineDefaultConfig();
     systemNameInput.value = config.name || "Untitled system";
+    applyStyleFieldsFromConfig();
     wireFieldEvents();
     const sorted = sortedBreakpoints();
     selectBreakpoint(sorted[sorted.length - 1].id);
