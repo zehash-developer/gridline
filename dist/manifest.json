@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Gridline — Layout Grid Overlay",
+  "short_name": "Gridline",
+  "version": "1.0.2.4",
+  "description": "Design and overlay a pixel-accurate column grid — wrapper widths, gutters, and gaps — on any page, per breakpoint.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+G" },
+      "description": "Toggle the Gridline overlay on the active tab"
+    }
+  },
+  "permissions": ["storage", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared.js", "grid-render.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
