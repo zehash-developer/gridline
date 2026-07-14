@@ -5,7 +5,8 @@
   "description": "Layout grid overlay Chrome extension",
   "scripts": {
     "build": "node build.js",
-    "watch": "node build.js --watch"
+    "watch": "node build.js --watch",
+    "bookmarklet": "node bookmarklet/build-bookmarklet.js"
   },
   "devDependencies": {
     "sass": "^1.77.0"

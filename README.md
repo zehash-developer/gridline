@@ -23,6 +23,7 @@ src/                    Source — this is what you edit
   icons/                  16/48/128 px toolbar icons
 dist/                   Build output — load this folder as the unpacked extension
 build.js                Compiles src/*.scss -> dist/*.css and copies everything else
+bookmarklet/            No-install alternative — see "Bookmarklet" below
 ```
 
 ## Build
@@ -106,6 +107,31 @@ file only needs to specify each breakpoint's `minWidth`, `siteMaxWidth`,
 `contentMaxWidth`, `cols`, `gap`, and `padding` — names, ids, and appearance
 are filled in with defaults if missing. Malformed or incomplete JSON is
 rejected with an inline error; nothing is overwritten until it validates.
+
+## Bookmarklet (no install required)
+
+For browsers where extension installs are locked down (e.g. a company-managed
+Edge), `bookmarklet/` builds a standalone version as a `javascript:` bookmark
+— installing nothing, since a bookmark isn't an extension.
+
+```
+npm run bookmarklet
+```
+
+Compiles `bookmarklet/dist/gridline-bookmarklet.html`: open it locally and
+drag the button to your bookmarks bar. Click the bookmark on any page to show
+the overlay; click again to remove it. A prompt asks for a JSON config the
+first time (paste one exported from the options page above, or leave it
+blank for the default grid) and remembers it via `localStorage` for next
+time. `bookmarklet/example-config.json` is a ready-to-paste example (the
+default grid, generated straight from `gridlineDefaultConfig()`) if you just
+want to see it working before customizing your own.
+
+It reuses `shared.js` and `grid-render.js` verbatim (see `bookmarklet/build-bookmarklet.js`)
+so the math and drawing are identical to the extension — what's different is
+everything that depended on `chrome.*` APIs: no persistent per-site state, no
+popup/options UI, and it has to re-inject on every click rather than staying
+alive across navigations.
 
 ## Packaging for the Chrome Web Store
 
